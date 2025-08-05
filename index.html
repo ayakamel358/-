@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>شروق - أعمالي</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f3f3;
+      margin: 0;
+      padding: 0;
+    }
+    header, nav, section, footer {
+      padding: 20px;
+      margin: 10px;
+      background-color: white;
+      border-radius: 10px;
+    }
+    nav a {
+      margin: 10px;
+      text-decoration: none;
+      color: #007BFF;
+      font-weight: bold;
+    }
+    input, button {
+      padding: 5px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>مرحباً بكم في موقع شروق</h1>
+  <p>موقعي الشخصي لعرض أعمالي وحساب المساحات.</p>
+</header>
+
+<nav>
+  <a href="#about">أعمالي</a>
+  <a href="#contact">اتصل بي</a>
+  <a href="#circle">مساحة دائرة</a>
+  <a href="#cylinder">مساحة أسطوانة</a>
+  <a href="#radius">نصف قطر دائرة</a>
+</nav>
+
+<section id="about">
+  <h2>أعمالي</h2>
+  <p>  انا شروق متخصصه في تصميم وتطوير مواقع وصفحات الويب</p>
+</section>
+
+<section id="contact">
+  <h2>اتصل بي</h2>
+  <form>
+    <label>الاسم:</label><br>
+    <input type="text" name="name"><br>
+    <label>البريد الإلكتروني:</label><br>
+    <input type="email" name="email"><br>
+    <label>الرسالة:</label><br>
+    <textarea name="message"></textarea><br>
+    <button type="submit">إرسال</button>
+  </form>
+</section>
+
+<section id="circle">
+  <h2>حساب مساحة دائرة</h2>
+  <label>أدخل نصف القطر:</label>
+  <input type="number" id="circleRadius">
+  <button onclick="calcCircle()">احسب</button>
+  <p id="circleResult"></p>
+</section>
+
+<section id="cylinder">
+  <h2>حساب مساحة الأسطوانة</h2>
+  <label>أدخل نصف القطر:</label>
+  <input type="number" id="cylinderRadius">
+  <label>أدخل الارتفاع:</label>
+  <input type="number" id="cylinderHeight">
+  <button onclick="calcCylinder()">احسب</button>
+  <p id="cylinderResult"></p>
+</section>
+
+<section id="radius">
+  <h2>حساب نصف القطر من المساحة</h2>
+  <label>أدخل مساحة الدائرة:</label>
+  <input type="number" id="areaInput">
+  <button onclick="calcRadius()">احسب</button>
+  <p id="radiusResult"></p>
+</section>
+
+<script>
+  function calcCircle() {
+    let r = parseFloat(document.getElementById("circleRadius").value);
+    let area = Math.PI * r * r;
+    document.getElementById("circleResult").innerText = "مساحة الدائرة: " + area.toFixed(2);
+  }
+
+  function calcCylinder() {
+    let r = parseFloat(document.getElementById("cylinderRadius").value);
+    let h = parseFloat(document.getElementById("cylinderHeight").value);
+    let area = 2 * Math.PI * r * (r + h);
+    document.getElementById("cylinderResult").innerText = "مساحة الأسطوانة: " + area.toFixed(2);
+  }
+
+  function calcRadius() {
+    let area = parseFloat(document.getElementById("areaInput").value);
+    let r = Math.sqrt(area / Math.PI);
+    document.getElementById("radiusResult").innerText = "نصف القطر: " + r.toFixed(2);
+  }
+</script>
+
+<footer>
+  <p>© 2025 شروق. جميع الحقوق محفوظة.</p>
+</footer>
+
+</body>
+</html>
